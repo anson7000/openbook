@@ -35,6 +35,7 @@ export const BspLeafView = ({ editor, getPos, selected }: NodeViewProps) => {
         minWidth: 0,
         minHeight: 0,
         overflow: "auto",
+        wordBreak: "break-word",
         border: selected ? "1px solid #2563eb" : "1px solid #d1d5db",
         borderRadius: 6,
         background: "#ffffff",
