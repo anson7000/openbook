@@ -1,5 +1,5 @@
 import { Extension } from "@tiptap/core";
-import type { Node as ProseMirrorNode, ResolvedPos } from "@tiptap/pm/model";
+import { findTargetLeaf } from "../../lib/findTargeLeaf";
 
 export type SplitDirection = "horizontal" | "vertical";
 
@@ -11,7 +11,7 @@ export interface SplitLeafOptions {
 
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {
-    bspLayout: {
+    bspSplitLeaf: {
       /**
        * Splits the active (or targeted) bspLeaf into two bspLeaf nodes
        * wrapped inside a new bspNode container.
@@ -21,33 +21,8 @@ declare module "@tiptap/core" {
   }
 }
 
-function findTargetLeaf(
-  doc: ProseMirrorNode,
-  selectionFrom: number,
-  explicitPos?: number,
-): { leafNode: ProseMirrorNode; leafPos: number } | null {
-  if (typeof explicitPos === "number") {
-    const node = doc.nodeAt(explicitPos);
-    if (node && node.type.name === "bspLeaf") {
-      return { leafNode: node, leafPos: explicitPos };
-    }
-    return null;
-  }
-
-  const $pos: ResolvedPos = doc.resolve(selectionFrom);
-  for (let depth = $pos.depth; depth >= 0; depth--) {
-    const node = $pos.node(depth);
-    if (node.type.name === "bspLeaf") {
-      const leafPos = depth === 0 ? 0 : $pos.before(depth);
-      return { leafNode: node, leafPos };
-    }
-  }
-
-  return null;
-}
-
-export const BspLayout = Extension.create({
-  name: "bspLayout",
+export const BspSplitLeaf = Extension.create({
+  name: "bspSplitLeaf",
 
   addCommands() {
     return {

@@ -3,7 +3,7 @@ import {
   NodeViewWrapper,
   type NodeViewProps,
 } from "@tiptap/react";
-import type { SplitDirection } from "../extensions/bspLayout";
+import type { SplitDirection } from "../extensions/commands/bspSplitLeaf";
 
 export const BspContainerView = ({ node }: NodeViewProps) => {
   const direction: SplitDirection =
@@ -15,8 +15,10 @@ export const BspContainerView = ({ node }: NodeViewProps) => {
       data-bsp-node=""
       style={{
         display: "grid",
-        gridTemplateColumns: direction === "horizontal" ? `${ratio * 100}% 1fr` : "1fr",
-        gridTemplateRows: direction === "vertical" ? `${ratio * 100}% 1fr` : "1fr",
+        gridTemplateColumns:
+          direction === "horizontal" ? `${ratio * 100}% 1fr` : "1fr",
+        gridTemplateRows:
+          direction === "vertical" ? `${ratio * 100}% 1fr` : "1fr",
         minHeight: 280,
         width: "100%",
       }}

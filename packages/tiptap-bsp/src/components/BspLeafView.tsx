@@ -22,7 +22,20 @@ export const BspLeafView = ({ editor, getPos, selected }: NodeViewProps) => {
     }
 
     editor.chain().focus().splitLeaf({ direction, pos }).run();
-    console.log(editor.getJSON());
+  };
+
+  const handleDelete = () => {
+    const pos = typeof getPos === "function" ? getPos() : undefined;
+    const canRun = editor.can().chain().focus().deleteLeaf({ pos }).run();
+
+    if (!canRun) {
+      console.error(
+        "Cannot delete the bspLeaf at the current selection or specified position.",
+      );
+      return;
+    }
+
+    editor.chain().focus().deleteLeaf({ pos }).run();
   };
 
   return (
@@ -54,6 +67,9 @@ export const BspLeafView = ({ editor, getPos, selected }: NodeViewProps) => {
         </button>
         <button type="button" onClick={() => handleSplit("vertical")}>
           Split V
+        </button>
+        <button type="button" onClick={() => handleDelete()}>
+          Delete
         </button>
       </div>
 
