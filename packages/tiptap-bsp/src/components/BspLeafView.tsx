@@ -4,7 +4,11 @@ import {
   type NodeViewProps,
 } from "@tiptap/react";
 
-export const BspLeafView = ({ editor, getPos, selected }: NodeViewProps) => {
+export const BspLeafView = ({
+  editor,
+  getPos,
+  selected,
+}: NodeViewProps) => {
   const handleSplit = (direction: "horizontal" | "vertical") => {
     const pos = typeof getPos === "function" ? getPos() : undefined;
     const canRun = editor
