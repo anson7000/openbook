@@ -28,7 +28,7 @@ export const BspContainerView = ({ node, updateAttributes }: NodeViewProps) => {
             ? `${displayedRatio * 100}% minmax(0, 1fr)`
             : "minmax(0, 1fr)",
         position: "relative",
-        minHeight: 280,
+        minHeight: 0,
         width: "100%",
       }}
     >
