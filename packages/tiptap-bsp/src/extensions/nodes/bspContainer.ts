@@ -1,6 +1,6 @@
 import { mergeAttributes, Node } from "@tiptap/core";
 import { ReactNodeViewRenderer } from "@tiptap/react";
-import { BspContainerView } from "../components/BspContainerView";
+import { BspContainerView } from "../../components/BspContainerView";
 
 export const BspContainer = Node.create({
   name: "bspContainer",

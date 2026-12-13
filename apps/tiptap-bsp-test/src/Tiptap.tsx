@@ -4,7 +4,8 @@ import {
   BspDocument,
   BspContainer,
   BspLeaf,
-  BspLayout,
+  BspSplitLeaf,
+  BspDeleteLeaf,
 } from "@openbook/tiptap-bsp";
 
 const Tiptap = () => {
@@ -14,7 +15,8 @@ const Tiptap = () => {
       BspDocument,
       BspContainer,
       BspLeaf,
-      BspLayout,
+      BspSplitLeaf,
+      BspDeleteLeaf,
     ],
     content: {
       type: "doc",
