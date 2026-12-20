@@ -2,9 +2,10 @@
   "name": "@openbook/electron",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "dist/main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "electron .",
+    "build": "tsc"
   },
   "keywords": [],
   "author": "",
@@ -12,11 +13,12 @@
   "type": "module",
   "devDependencies": {
     "@openbook/typescript-config": "workspace:*",
+    "@types/node": "^26.6.12",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "com.example.electron-ai-handler",
+    "appId": "com.example.openbook",
     "files": [
       "dist-electron",
       "dist-react"

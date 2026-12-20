@@ -5,6 +5,8 @@
     "target": "esnext",
     "module": "nodenext",
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": ["node"],
+    "outDir": "dist",
+    "rootDir": "src"
   }
 }
