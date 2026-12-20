@@ -26,10 +26,10 @@
   },
   "devDependencies": {
     "@openbook/typescript-config": "workspace:*",
-    "@tiptap/core": "^3.33.0",
-    "tsdown": "^0.23.7"
+    "@tiptap/core": "catalog:",
+    "tsdown": "catalog:"
   },
   "peerDependencies": {
-    "@tiptap/core": "^3.33.0"
+    "@tiptap/core": "catalog:"
   }
 }

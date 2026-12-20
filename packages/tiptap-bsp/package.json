@@ -27,21 +27,21 @@
   },
   "devDependencies": {
     "@openbook/typescript-config": "workspace:*",
-    "@tiptap/core": "^3.33.0",
-    "@tiptap/extension-document": "^3.33.0",
-    "@tiptap/pm": "^3.33.0",
-    "@tiptap/react": "^3.33.0",
-    "@tsdown/css": "^0.23.7",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.5",
-    "react": "^19.2.8",
-    "tsdown": "^0.23.7"
+    "@tiptap/core": "catalog:",
+    "@tiptap/extension-document": "catalog:",
+    "@tiptap/pm": "catalog:",
+    "@tiptap/react": "catalog:",
+    "@tsdown/css": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "tsdown": "catalog:"
   },
   "peerDependencies": {
-    "@tiptap/core": "^3.33.0",
-    "@tiptap/extension-document": "^3.33.0",
-    "@tiptap/pm": "^3.33.0",
-    "@tiptap/react": "^3.33.0",
-    "react": "^19.2.0"
+    "@tiptap/core": "catalog:",
+    "@tiptap/extension-document": "catalog:",
+    "@tiptap/pm": "catalog:",
+    "@tiptap/react": "catalog:",
+    "react": "catalog:"
   }
 }

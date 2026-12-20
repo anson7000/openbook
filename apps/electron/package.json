@@ -13,9 +13,9 @@
   "type": "module",
   "devDependencies": {
     "@openbook/typescript-config": "workspace:*",
-    "@types/node": "^26.6.12",
-    "electron": "^45.8.2",
-    "electron-builder": "^26.18.0"
+    "@types/node": "catalog:",
+    "electron": "catalog:",
+    "electron-builder": "catalog:"
   },
   "build": {
     "appId": "com.example.openbook",
