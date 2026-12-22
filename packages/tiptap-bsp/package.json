@@ -4,7 +4,8 @@
   "description": "BSP extension for tiptap",
   "scripts": {
     "build": "tsdown",
-    "dev": "tsdown --watch"
+    "dev": "tsdown --watch",
+    "dev:tiptap-bsp-demo": "tsdown --watch ./src"
   },
   "files": [
     "src",

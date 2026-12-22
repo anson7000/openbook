@@ -5,16 +5,18 @@ import { isDev } from "./utils.js";
 const createWindow = () => {
   const win = new BrowserWindow({
     width: 800,
-    height: 600
-  })
+    height: 600,
+  });
 
   if (isDev()) {
-    win.loadURL("http://localhost:3001");
+    const port = process.env.ELECTRON_DEV_PORT || 5173;
+    const devUrl = "http://localhost:" + port;
+    win.loadURL(devUrl);
   } else {
     win.loadFile(path.join(__dirname, "../dist/index.html"));
   }
-}
+};
 
 app.whenReady().then(() => {
-  createWindow()
-})
+  createWindow();
+});

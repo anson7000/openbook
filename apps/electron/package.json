@@ -4,7 +4,8 @@
   "description": "",
   "main": "dist/main.js",
   "scripts": {
-    "dev": "cross-env NODE_ENV=development electron .",
+    "dev": "cross-env NODE_ENV=development ELECTRON_DEV_PORT=5173 electron .",
+    "dev:tiptap-bsp-demo": "cross-env NODE_ENV=development ELECTRON_DEV_PORT=3001 electron .",
     "build": "tsc"
   },
   "keywords": [],
