@@ -4,6 +4,7 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+    "dev:main": "turbo run dev:main",
     "dev:tiptap-bsp-demo": "turbo run dev:tiptap-bsp-demo"
   },
   "packageManager": "pnpm@12.30.1",
