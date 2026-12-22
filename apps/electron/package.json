@@ -32,7 +32,7 @@
     ],
     "extraResources": [
       {
-        "from": "../web/dist",
+        "from": "../../demos/tiptap-bsp-demo/dist",
         "to": "web",
         "filter": [
           "**/*"

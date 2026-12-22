@@ -24,15 +24,15 @@
       "persistent": true
     },
     "dist:win": {
-      "dependsOn": ["build", "@openbook/web#build"],
+      "dependsOn": ["build"],
       "cache": false
     },
     "dist:mac": {
-      "dependsOn": ["build", "@openbook/web#build"],
+      "dependsOn": ["build"],
       "cache": false
     },
     "dist:linux": {
-      "dependsOn": ["build", "@openbook/web#build"],
+      "dependsOn": ["build"],
       "cache": false
     }
   }
