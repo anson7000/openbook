@@ -5,7 +5,10 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "dev:main": "turbo run dev:main",
-    "dev:tiptap-bsp-demo": "turbo run dev:tiptap-bsp-demo"
+    "dev:tiptap-bsp-demo": "turbo run dev:tiptap-bsp-demo",
+    "dist:win": "turbo run dist:win",
+    "dist:mac": "turbo run dist:mac",
+    "dist:linux": "turbo run dist:linux"
   },
   "packageManager": "pnpm@12.30.1",
   "devEngines": {

@@ -1,15 +1,18 @@
 {
   "name": "@openbook/electron",
   "version": "1.0.0",
-  "description": "",
+  "description": "Electron core",
   "main": "dist/main.js",
   "scripts": {
     "dev:main": "cross-env NODE_ENV=development ELECTRON_DEV_PORT=5173 electron .",
     "dev:tiptap-bsp-demo": "cross-env NODE_ENV=development ELECTRON_DEV_PORT=3001 electron .",
-    "build": "tsc"
+    "build": "tsc",
+    "dist:mac": "electron-builder --mac --arm64",
+    "dist:win": "electron-builder --win --x64",
+    "dist:linux": "electron-builder --linux --x64"
   },
   "keywords": [],
-  "author": "",
+  "author": "anson7000",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
@@ -21,9 +24,20 @@
   },
   "build": {
     "appId": "com.example.openbook",
+    "directories": {
+      "output": "release"
+    },
     "files": [
-      "dist-electron",
-      "dist-react"
+      "dist/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist",
+        "to": "web",
+        "filter": [
+          "**/*"
+        ]
+      }
     ],
     "mac": {
       "target": [
@@ -38,8 +52,7 @@
     },
     "win": {
       "target": [
-        "portable",
-        "msi"
+        "portable"
       ]
     }
   }

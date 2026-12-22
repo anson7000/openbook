@@ -13,7 +13,7 @@ const createWindow = () => {
     const devUrl = "http://localhost:" + port;
     win.loadURL(devUrl);
   } else {
-    win.loadFile(path.join(__dirname, "../dist/index.html"));
+    win.loadFile(path.join(process.resourcesPath, "web", "index.html"));
   }
 };
 
