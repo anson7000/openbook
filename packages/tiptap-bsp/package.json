@@ -4,8 +4,7 @@
   "description": "BSP extension for tiptap",
   "scripts": {
     "build": "tsdown",
-    "dev": "tsdown --watch",
-    "dev:tiptap-bsp-demo": "tsdown --watch ./src"
+    "dev": "tsdown --watch"
   },
   "files": [
     "src",
@@ -17,6 +16,7 @@
   "types": "dist/index.d.mts",
   "exports": {
     ".": {
+      "source": "./src/index.ts",
       "types": {
         "import": "./dist/index.d.mts",
         "require": "./dist/index.d.cts"

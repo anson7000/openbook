@@ -5,7 +5,6 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:tiptap-bsp-demo": "pnpm dev",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
