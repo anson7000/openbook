@@ -10,30 +10,6 @@
     "dev": {
       "cache": false,
       "persistent": true
-    },
-    "dev:main": {
-      "dependsOn": ["build"],
-      "with": ["@openbook/web#dev"],
-      "cache": false,
-      "persistent": true
-    },
-    "dev:tiptap-bsp-demo": {
-      "dependsOn": ["build"],
-      "with": ["@openbook/tiptap-bsp-demo#dev"],
-      "cache": false,
-      "persistent": true
-    },
-    "dist:win": {
-      "dependsOn": ["build"],
-      "cache": false
-    },
-    "dist:mac": {
-      "dependsOn": ["build"],
-      "cache": false
-    },
-    "dist:linux": {
-      "dependsOn": ["build"],
-      "cache": false
     }
   }
 }
