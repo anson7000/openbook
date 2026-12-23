@@ -35,17 +35,13 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "react": "catalog:",
-    "tsdown": "catalog:",
-    "@tanstack/ai": "catalog:",
-    "@tanstack/ai-react": "catalog:"
+    "tsdown": "catalog:"
   },
   "peerDependencies": {
     "@tiptap/core": "catalog:",
     "@tiptap/extension-document": "catalog:",
     "@tiptap/pm": "catalog:",
     "@tiptap/react": "catalog:",
-    "react": "catalog:",
-    "@tanstack/ai": "catalog:",
-    "@tanstack/ai-react": "catalog:"
+    "react": "catalog:"
   }
 }
