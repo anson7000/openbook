@@ -16,6 +16,7 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "source": "./src/index.ts",
       "types": {
         "import": "./dist/index.d.ts",
         "require": "./dist/index.d.cts"
@@ -27,9 +28,24 @@
   "devDependencies": {
     "@openbook/typescript-config": "workspace:*",
     "@tiptap/core": "catalog:",
-    "tsdown": "catalog:"
+    "@tiptap/extension-document": "catalog:",
+    "@tiptap/pm": "catalog:",
+    "@tiptap/react": "catalog:",
+    "@tsdown/css": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "tsdown": "catalog:",
+    "@tanstack/ai": "catalog:",
+    "@tanstack/ai-react": "catalog:"
   },
   "peerDependencies": {
-    "@tiptap/core": "catalog:"
+    "@tiptap/core": "catalog:",
+    "@tiptap/extension-document": "catalog:",
+    "@tiptap/pm": "catalog:",
+    "@tiptap/react": "catalog:",
+    "react": "catalog:",
+    "@tanstack/ai": "catalog:",
+    "@tanstack/ai-react": "catalog:"
   }
 }

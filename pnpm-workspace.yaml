@@ -9,6 +9,8 @@ allowBuilds:
 catalogMode: strict
 catalog:
   "@tailwindcss/vite": ^4.3.5
+  "@tanstack/ai": ^1.15.0
+  "@tanstack/ai-react": ^1.5.0
   "@tanstack/react-router": ^1.171.0
   "@tanstack/react-router-devtools": ^1.167.5
   "@tanstack/router-plugin": ^1.170.1
