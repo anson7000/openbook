@@ -6,6 +6,7 @@
     "dev": "turbo run dev",
     "dev:main": "turbo run dev:main",
     "dev:tiptap-bsp-demo": "turbo run dev:tiptap-bsp-demo",
+    "dev:tiptap-ai-demo": "turbo run dev:tiptap-ai-demo",
     "dist:win": "turbo run dist:win",
     "dist:mac": "turbo run dist:mac",
     "dist:linux": "turbo run dist:linux"

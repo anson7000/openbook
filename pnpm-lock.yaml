@@ -418,6 +418,49 @@ importers:
         specifier: 'catalog:'
         version: 5.2.0(supports-color@7.2.0)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0))
 
+  demos/tiptap-ai-demo:
+    dependencies:
+      '@openbook/tiptap-ai':
+        specifier: workspace:*
+        version: link:../../packages/tiptap-ai
+      '@openbook/tiptap-bsp':
+        specifier: workspace:*
+        version: link:../../packages/tiptap-bsp
+      '@tiptap/core':
+        specifier: 'catalog:'
+        version: 3.35.3(@tiptap/pm@3.35.3)
+      '@tiptap/pm':
+        specifier: 'catalog:'
+        version: 3.35.3
+      '@tiptap/react':
+        specifier: 'catalog:'
+        version: 3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tiptap/starter-kit':
+        specifier: 'catalog:'
+        version: 3.35.3
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.4
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.4)
+      '@vitejs/plugin-react':
+        specifier: 'catalog:'
+        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0))
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)
+
   demos/tiptap-bsp-demo:
     dependencies:
       '@openbook/tiptap-bsp':
