@@ -221,6 +221,18 @@
   }
 }
 
+.tiptap mark {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.auto-fit-measuring,
+.auto-fit-measuring * {
+  font-size: calc(
+    var(--auto-fit-base-size, 1em) * var(--auto-fit-scale, 1)
+  ) !important;
+}
+
 .tiptap {
   :first-child {
     margin-top: 0;

@@ -12,24 +12,26 @@
   ],
   "type": "module",
   "main": "dist/index.cjs",
-  "module": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.mts",
   "exports": {
     ".": {
       "types": {
-        "import": "./dist/index.d.ts",
+        "import": "./dist/index.d.mts",
         "require": "./dist/index.d.cts"
       },
-      "import": "./dist/index.js",
+      "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
     }
   },
   "devDependencies": {
     "@openbook/typescript-config": "workspace:*",
     "@tiptap/core": "^3.33.0",
+    "@tiptap/pm": "^3.33.0",
     "tsdown": "^0.23.7"
   },
   "peerDependencies": {
-    "@tiptap/core": "^3.33.0"
+    "@tiptap/core": "^3.33.0",
+    "@tiptap/pm": "^3.33.0"
   }
 }

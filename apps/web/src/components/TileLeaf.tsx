@@ -5,10 +5,12 @@ import { updateNode } from "../lib/bspTree";
 import { useEditorStore } from "../store/useEditorStore";
 import StarterKit from "@tiptap/starter-kit";
 import { FontSize, TextStyle } from "@tiptap/extension-text-style";
+import Highlight from "@tiptap/extension-highlight";
 import { FontSizeStrut } from "../lib/fontSizeStrut";
 import { Mathematics, migrateMathStrings } from "@tiptap/extension-mathematics";
 import Image from "@tiptap/extension-image";
 import FileHandler from "@tiptap/extension-file-handler";
+import { AIToolkit, BlockIds, createDocumentTools } from "@openbook/tiptap-ai";
 import { useEffect, useRef } from "react";
 import { db } from "../lib/db";
 
@@ -26,6 +28,10 @@ const StoredImage = Image.extend({
   },
 });
 
+const aiToolkit = AIToolkit.configure({
+  tools: createDocumentTools(),
+});
+
 type TileLeafProps = {
   node: LeafNode;
   page: Page;
@@ -34,7 +40,12 @@ type TileLeafProps = {
 let activeDragEditorId: string | null = null;
 
 export default function TileLeaf({ node, page }: TileLeafProps) {
-  const { selectedTileId, setSelectedEditor } = useEditorStore();
+  const {
+    selectedTileId,
+    setSelectedEditor,
+    registerTileEditor,
+    unregisterTileEditor,
+  } = useEditorStore();
   const isSelected = selectedTileId === node.id;
   const editorIdRef = useRef(crypto.randomUUID());
   const objectUrlsRef = useRef<string[]>([]);
@@ -51,7 +62,10 @@ export default function TileLeaf({ node, page }: TileLeafProps) {
       }),
       TextStyle,
       FontSize,
+      Highlight.configure({ multicolor: true }),
       FontSizeStrut,
+      BlockIds,
+      aiToolkit,
       FileHandler.configure({
         allowedMimeTypes: [
           "image/png",
@@ -128,6 +142,26 @@ export default function TileLeaf({ node, page }: TileLeafProps) {
       objectUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
     };
   }, []);
+
+  useEffect(() => {
+    if (!editor) return;
+
+    registerTileEditor({
+      pageId: page.id,
+      tileId: node.id,
+      name: node.name,
+      editor,
+    });
+
+    return () => unregisterTileEditor(node.id);
+  }, [
+    editor,
+    page.id,
+    node.id,
+    node.name,
+    registerTileEditor,
+    unregisterTileEditor,
+  ]);
 
   useEffect(() => {
     if (!editor || !isSelected) return;

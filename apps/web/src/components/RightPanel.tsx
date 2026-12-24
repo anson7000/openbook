@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { useRef } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import RotateIcon from "../assets/rotate_googleicons.svg?react";
+import AIPanel from "./AIPanel";
 import { BASE_FONT_SIZE_PX } from "../lib/fontSizeStrut";
+import { HIGHLIGHT_COLORS } from "../lib/highlightColors";
 import { db } from "../lib/db";
 import { exportSaveFile, importSaveFile } from "../lib/export";
 import { useEditorStore } from "../store/useEditorStore";
@@ -12,6 +14,8 @@ type MarkState = {
   italic: boolean;
   underline: boolean;
   fontSize: string;
+  highlight: boolean;
+  highlightColor: string | null;
 };
 
 const inactiveMarks: MarkState = {
@@ -19,6 +23,8 @@ const inactiveMarks: MarkState = {
   italic: false,
   underline: false,
   fontSize: "",
+  highlight: false,
+  highlightColor: null,
 };
 
 const FONT_SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 32, 48, 60, 72, 96];
@@ -96,6 +102,9 @@ export default function RightPanel() {
         italic: editor.isActive("italic"),
         underline: editor.isActive("underline"),
         fontSize: (editor.getAttributes("textStyle").fontSize as string) ?? "",
+        highlight: editor.isActive("highlight"),
+        highlightColor:
+          (editor.getAttributes("highlight").color as string | null) ?? null,
       });
     };
 
@@ -123,6 +132,17 @@ export default function RightPanel() {
     editor.chain().focus().setFontSize(fontSize).run();
   };
 
+  const applyHighlight = (color: string) => {
+    if (!editor) return;
+
+    if (marks.highlight && marks.highlightColor === color) {
+      editor.chain().focus().unsetHighlight().run();
+      return;
+    }
+
+    editor.chain().focus().setHighlight({ color }).run();
+  };
+
   const currentFontSize = Number.parseFloat(marks.fontSize || BASE_FONT_SIZE);
 
   const nextFontSize = (direction: -1 | 1) => {
@@ -141,9 +161,10 @@ export default function RightPanel() {
   return (
     <aside
       aria-label="Formatting panel"
-      className="h-full w-80 shrink-0 border-l bg-background p-6"
+      className="flex h-full w-80 shrink-0 flex-col border-l bg-background"
     >
-      <div className="mt-4 flex justify-end">
+      <div className="shrink-0 p-6 pb-4">
+        <div className="mt-4 flex justify-end">
         <input
           ref={importInputRef}
           type="file"
@@ -272,11 +293,54 @@ export default function RightPanel() {
           +
         </button>
       </div>
-      {!editor && (
-        <p className="mt-3 text-sm text-muted-foreground">
-          Select a text tile to format its content.
-        </p>
-      )}
+
+      <div
+        className="mt-2 flex flex-wrap items-center gap-1"
+        role="group"
+        aria-label="Highlight colors"
+      >
+        <span className="mr-1 text-xs text-muted-foreground">Highlighter</span>
+        {HIGHLIGHT_COLORS.map((color) => {
+          const active =
+            marks.highlight &&
+            marks.highlightColor?.toLowerCase() === color.value;
+          return (
+            <button
+              key={color.value}
+              type="button"
+              className={`size-6 rounded-full border border-black/10 transition-shadow ${
+                active ? "ring-2 ring-foreground/60 ring-offset-1" : ""
+              }`}
+              style={{ backgroundColor: color.value }}
+              aria-label={`Highlight ${color.name}`}
+              aria-pressed={active}
+              title={`Highlight ${color.name}`}
+              disabled={!editor}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => applyHighlight(color.value)}
+            />
+          );
+        })}
+        <button
+          type="button"
+          className="flex size-6 items-center justify-center rounded-full border text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+          aria-label="Remove highlight"
+          title="Remove highlight"
+          disabled={!editor || !marks.highlight}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => editor?.chain().focus().unsetHighlight().run()}
+        >
+          ×
+        </button>
+      </div>
+        {!editor && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            Select a text tile to format its content.
+          </p>
+        )}
+      </div>
+
+      <AIPanel />
     </aside>
   );
 }
