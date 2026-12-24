@@ -1,14 +1,5 @@
 import { contextBridge, ipcRenderer } from "electron";
-
-type ChatEvent =
-  | { runId: string; type: "chunk"; chunk: unknown }
-  | { runId: string; type: "error"; message: string }
-  | { runId: string; type: "done" };
-
-type StartRequest = {
-  runId: string;
-  input: unknown;
-};
+import type { ChatEvent, StartRequest } from "@openbook/types";
 
 contextBridge.exposeInMainWorld("aiChat", {
   start(request: StartRequest) {

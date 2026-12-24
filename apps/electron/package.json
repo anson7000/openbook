@@ -58,6 +58,7 @@
     }
   },
   "dependencies": {
+    "@openbook/types": "workspace:*",
     "@tanstack/ai": "catalog:",
     "@tanstack/ai-gemini": "catalog:",
     "dotenv": "catalog:"

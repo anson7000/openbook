@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@openbook/types": "workspace:*",
     "@openbook/tiptap-ai": "workspace:*",
     "@openbook/tiptap-bsp": "workspace:*",
     "@tanstack/ai": "catalog:",

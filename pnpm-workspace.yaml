@@ -3,9 +3,10 @@ packages:
   - "demos/*"
   - "packages/*"
 allowBuilds:
+  "@google/genai": true
   electron-winstaller: true
   esbuild: true
-
+  protobufjs: true
 catalogMode: strict
 catalog:
   "@tailwindcss/vite": ^4.3.5

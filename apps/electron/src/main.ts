@@ -1,4 +1,5 @@
 import { app, BrowserWindow, ipcMain, type WebContents } from "electron";
+import type { ChatEvent, StartRequest } from "@openbook/types";
 import { chat, chatParamsFromRequestBody } from "@tanstack/ai";
 import { geminiText } from "@tanstack/ai-gemini";
 import dotenv from "dotenv";
@@ -9,16 +10,6 @@ import { isDev } from "./utils.js";
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 
 dotenv.config({ path: path.resolve(currentDir, "../.env") });
-
-type StartRequest = {
-  runId: string;
-  input: unknown;
-};
-
-type ChatEvent =
-  | { runId: string; type: "chunk"; chunk: unknown }
-  | { runId: string; type: "error"; message: string }
-  | { runId: string; type: "done" };
 
 const activeRuns = new Map<string, AbortController>();
 
@@ -68,8 +59,12 @@ ipcMain.on("openbook:ai:run", (event, value: unknown) => {
         );
       }
 
-      const { messages, threadId, runId: parsedRunId, resume } =
-        await chatParamsFromRequestBody(input);
+      const {
+        messages,
+        threadId,
+        runId: parsedRunId,
+        resume,
+      } = await chatParamsFromRequestBody(input);
 
       const stream = chat({
         adapter: geminiText("gemini-3.5-flash-lite"),
