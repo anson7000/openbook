@@ -17,6 +17,7 @@
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@openbook/types": "workspace:*",
     "@openbook/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "cross-env": "catalog:",
@@ -58,7 +59,6 @@
     }
   },
   "dependencies": {
-    "@openbook/types": "workspace:*",
     "@tanstack/ai": "catalog:",
     "@tanstack/ai-gemini": "catalog:",
     "dotenv": "catalog:"

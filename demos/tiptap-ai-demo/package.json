@@ -9,7 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@openbook/types": "workspace:*",
     "@openbook/tiptap-ai": "workspace:*",
     "@openbook/tiptap-bsp": "workspace:*",
     "@tanstack/ai": "catalog:",
@@ -23,6 +22,7 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@openbook/types": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

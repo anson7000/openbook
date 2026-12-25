@@ -323,9 +323,6 @@ importers:
 
   apps/electron:
     dependencies:
-      '@openbook/types':
-        specifier: workspace:*
-        version: link:../../packages/types
       '@tanstack/ai':
         specifier: 'catalog:'
         version: 1.15.0(zod@4.6.7)
@@ -336,6 +333,9 @@ importers:
         specifier: 'catalog:'
         version: 18.0.10
     devDependencies:
+      '@openbook/types':
+        specifier: workspace:*
+        version: link:../../packages/types
       '@openbook/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
@@ -454,9 +454,6 @@ importers:
       '@openbook/tiptap-bsp':
         specifier: workspace:*
         version: link:../../packages/tiptap-bsp
-      '@openbook/types':
-        specifier: workspace:*
-        version: link:../../packages/types
       '@tanstack/ai':
         specifier: 'catalog:'
         version: 1.15.0(zod@4.6.7)
@@ -485,6 +482,9 @@ importers:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
     devDependencies:
+      '@openbook/types':
+        specifier: workspace:*
+        version: link:../../packages/types
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
