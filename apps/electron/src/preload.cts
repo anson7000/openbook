@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer } from "electron";
 import type { ChatEvent, StartRequest } from "@openbook/types";
 
-contextBridge.exposeInMainWorld("aiChat", {
+contextBridge.exposeInMainWorld("aiChatAPI", {
   start(request: StartRequest) {
     ipcRenderer.send("openbook:ai:run", request);
   },

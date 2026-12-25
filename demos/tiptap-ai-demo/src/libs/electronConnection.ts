@@ -16,7 +16,7 @@ export const electronConnection: ConnectConnectionAdapter = {
       wake = undefined;
     };
 
-    const unsubscribe = window.aiChat.onEvent((event) => {
+    const unsubscribe = window.aiChatAPI.onEvent((event) => {
       if (event.runId !== runId) return;
 
       if (event.type === "chunk") {
@@ -32,7 +32,7 @@ export const electronConnection: ConnectConnectionAdapter = {
     });
 
     const onAbort = () => {
-      window.aiChat.abort(runId);
+      window.aiChatAPI.abort(runId);
       finished = true;
       notify();
     };
@@ -40,7 +40,7 @@ export const electronConnection: ConnectConnectionAdapter = {
     abortSignal?.addEventListener("abort", onAbort, { once: true });
 
     try {
-      window.aiChat.start({
+      window.aiChatAPI.start({
         runId,
         input: {
           threadId: runContext.threadId,
@@ -81,7 +81,7 @@ export const electronConnection: ConnectConnectionAdapter = {
       abortSignal?.removeEventListener("abort", onAbort);
 
       if (!finished) {
-        window.aiChat.abort(runId);
+        window.aiChatAPI.abort(runId);
       }
     }
   },

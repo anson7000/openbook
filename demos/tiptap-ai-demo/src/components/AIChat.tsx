@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useChat } from "@tanstack/ai-react";
-import { electronConnection } from "../electron-connection";
+import { electronConnection } from "../libs/electronConnection";
 
 export function AIChat() {
   const [input, setInput] = useState("");

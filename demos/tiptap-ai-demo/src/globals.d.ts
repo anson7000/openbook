@@ -4,7 +4,7 @@ export {};
 
 declare global {
   interface Window {
-    aiChat: {
+    aiChatAPI: {
       start(request: StartRequest): void;
       abort(runId: string): void;
       onEvent(callback: (event: ChatEvent) => void): () => void;
