@@ -4,6 +4,7 @@ import {
   DEFAULT_AI_FORMATTING_SETTINGS,
   isAIConciseness,
   normalizeKeywordStyle,
+  normalizeMaxSteps,
   type AIFormattingSettings,
 } from "../lib/aiFormatting";
 
@@ -28,6 +29,7 @@ function loadAIFormatting(): AIFormattingSettings {
         typeof parsed.lineBreaks === "boolean"
           ? parsed.lineBreaks
           : DEFAULT_AI_FORMATTING_SETTINGS.lineBreaks,
+      maxSteps: normalizeMaxSteps(parsed.maxSteps),
     };
   } catch {
     return DEFAULT_AI_FORMATTING_SETTINGS;
@@ -105,6 +107,9 @@ export const useEditorStore = create<EditorState>((set) => ({
         ...settings,
         keywordStyle: normalizeKeywordStyle(
           settings.keywordStyle ?? state.aiFormatting.keywordStyle,
+        ),
+        maxSteps: normalizeMaxSteps(
+          settings.maxSteps ?? state.aiFormatting.maxSteps,
         ),
       };
       saveAIFormatting(aiFormatting);

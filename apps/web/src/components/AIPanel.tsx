@@ -11,7 +11,12 @@ import type { Editor } from "@tiptap/react";
 import { findLeaves } from "../lib/bspTree";
 import { db } from "../lib/db";
 import { aiTransport } from "../lib/ai";
-import { CONCISENESS_OPTIONS } from "../lib/aiFormatting";
+import {
+  CONCISENESS_OPTIONS,
+  MAX_MAX_STEPS,
+  MIN_MAX_STEPS,
+  normalizeMaxSteps,
+} from "../lib/aiFormatting";
 import { autoFitEditorToBox } from "../lib/autoFit";
 import { HIGHLIGHT_COLORS } from "../lib/highlightColors";
 import {
@@ -372,6 +377,7 @@ export default function AIPanel() {
         prompt: text,
         transport: aiTransport,
         signal: controller.signal,
+        maxSteps: aiFormatting.maxSteps,
         context: `You are editing "${target.label}" (tile ${target.index} of ${tiles.length}) on page "${page?.name ?? "Untitled"}". Only this tile's editor is available; you cannot read or change other tiles.`,
         materials: activeMaterials.length > 0 ? activeMaterials : undefined,
         formatting,
@@ -441,7 +447,7 @@ export default function AIPanel() {
 
   return (
     <section
-      aria-label="AI assistant"
+      aria-label="AI agent"
       className="flex min-h-0 flex-1 flex-col border-t"
     >
       <div className="flex shrink-0 items-center gap-2 border-b px-4 py-2.5">
@@ -449,7 +455,7 @@ export default function AIPanel() {
           AI
         </span>
         <div className="min-w-0">
-          <h2 className="text-sm leading-none font-semibold">Assistant</h2>
+          <h2 className="text-sm leading-none font-semibold">Agent</h2>
           <p className="mt-1 text-[11px] leading-none text-muted-foreground">
             {tiles.length === 1
               ? "1 tile on this page"
@@ -459,10 +465,10 @@ export default function AIPanel() {
         <button
           type="button"
           className="ml-auto flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          aria-label="Formatting settings"
+          aria-label="Agent settings"
           aria-expanded={settingsOpen}
-          aria-controls="ai-formatting-settings"
-          title="Formatting settings"
+          aria-controls="agent-settings"
+          title="Agent settings"
           onClick={() => setSettingsOpen((open) => !open)}
         >
           <SettingsIcon />
@@ -471,7 +477,7 @@ export default function AIPanel() {
 
       {settingsOpen && (
         <div
-          id="ai-formatting-settings"
+          id="agent-settings"
           className="shrink-0 space-y-3 border-b px-4 py-3"
         >
           <div className="flex items-start justify-between gap-3">
@@ -647,6 +653,32 @@ export default function AIPanel() {
                 ×
               </button>
             </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="ai-max-steps"
+              className="text-xs font-medium"
+            >
+              Step limit
+            </label>
+            <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+              Maximum AI model round-trips per request.
+            </p>
+            <input
+              id="ai-max-steps"
+              type="number"
+              min={MIN_MAX_STEPS}
+              max={MAX_MAX_STEPS}
+              step={1}
+              className="mt-1 h-7 w-full rounded border bg-background px-2 text-xs"
+              value={aiFormatting.maxSteps}
+              onChange={(event) => {
+                const parsed = Number.parseInt(event.target.value, 10);
+                if (!Number.isFinite(parsed)) return;
+                setAIFormatting({ maxSteps: normalizeMaxSteps(parsed) });
+              }}
+            />
           </div>
 
           <p className="text-[11px] leading-snug text-muted-foreground">

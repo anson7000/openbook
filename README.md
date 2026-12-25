@@ -30,12 +30,12 @@ All scripts run across every workspace via Turborepo. Run them from the repo roo
 | `pnpm dev`      | Start the API and web dev servers  |
 | `pnpm build`    | Build all packages and apps        |
 
-## AI assistant
+## AI agent
 
 The editor can hand the model a set of document tools (read the outline, insert
 or replace blocks, toggle marks) and apply the calls it makes. Tiles can be
 addressed directly in the prompt ("Change tile 2 to …"), so no tile needs to be
-selected first; there is also an explicit target picker in the panel. Assistant
+selected first; there is also an explicit target picker in the panel. Agent
 text streams into the chat panel as it is generated, and each tool call is
 reported in the transcript as it completes. The toolkit lives
 in `packages/tiptap-ai`; the browser talks to `/api/ai`, a dev-only Vite
@@ -48,14 +48,15 @@ extracted in the browser and included with each turn while they stay attached
 to the page's chat. Large files are truncated to fit the model context; remove a
 material from its chip when it is no longer needed.
 
-Formatting settings in the assistant header apply to future AI edits.
+Agent settings in the agent header apply to future AI edits.
 "Auto-shrink text to fit tile" finds the largest font size that keeps an
 AI-edited tile's text inside its box, shrinking only as much as needed,
 "Wording conciseness" tells the model how terse its output should be,
 "Keyword style" configures the bold/italic/underline/highlight styling applied
-to key terms when the model summarizes or identifies important words, and
+to key terms when the model summarizes or identifies important words,
 "Line breaks in AI edits" controls whether future AI edits may insert line
-breaks; when off, newline characters in AI-written text are collapsed to spaces.
+breaks; when off, newline characters in AI-written text are collapsed to spaces,
+and "Step limit" caps the number of model round-trips per request (default 8).
 Changing these settings leaves existing content untouched. Settings are
 remembered in browser storage.
 

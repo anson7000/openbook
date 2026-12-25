@@ -5,7 +5,22 @@ export type AIFormattingSettings = {
   conciseness: AIConciseness;
   keywordStyle: AIKeywordStyle;
   lineBreaks: boolean;
+  maxSteps: number;
 };
+
+export const DEFAULT_MAX_STEPS = 8;
+export const MIN_MAX_STEPS = 1;
+export const MAX_MAX_STEPS = 50;
+
+export function normalizeMaxSteps(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    return DEFAULT_MAX_STEPS;
+  }
+  return Math.min(
+    MAX_MAX_STEPS,
+    Math.max(MIN_MAX_STEPS, Math.round(value)),
+  );
+}
 
 export const DEFAULT_KEYWORD_STYLE: AIKeywordStyle = {
   bold: true,
@@ -73,6 +88,7 @@ export const DEFAULT_AI_FORMATTING_SETTINGS: AIFormattingSettings = {
   conciseness: "balanced",
   keywordStyle: DEFAULT_KEYWORD_STYLE,
   lineBreaks: true,
+  maxSteps: DEFAULT_MAX_STEPS,
 };
 
 export function isAIConciseness(value: unknown): value is AIConciseness {
