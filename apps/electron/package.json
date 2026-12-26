@@ -1,0 +1,66 @@
+{
+  "name": "@openbook/electron",
+  "version": "1.0.0",
+  "description": "Electron core",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev:main": "cross-env NODE_ENV=development ELECTRON_DEV_PORT=5173 electron .",
+    "dev:tiptap-bsp-demo": "cross-env NODE_ENV=development ELECTRON_DEV_PORT=3001 electron .",
+    "dev:tiptap-ai-demo": "cross-env NODE_ENV=development ELECTRON_DEV_PORT=3002 electron .",
+    "build": "tsc",
+    "dist:mac": "electron-builder --mac --arm64",
+    "dist:win": "electron-builder --win --x64",
+    "dist:linux": "electron-builder --linux --x64"
+  },
+  "keywords": [],
+  "author": "anson7000",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@openbook/types": "workspace:*",
+    "@openbook/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "cross-env": "catalog:",
+    "electron": "catalog:",
+    "electron-builder": "catalog:"
+  },
+  "build": {
+    "appId": "com.example.openbook",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../../demos/tiptap-bsp-demo/dist",
+        "to": "web",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ]
+    }
+  },
+  "dependencies": {
+    "@tanstack/ai": "catalog:",
+    "@tanstack/ai-gemini": "catalog:",
+    "dotenv": "catalog:"
+  }
+}

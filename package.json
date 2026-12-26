@@ -3,19 +3,25 @@
   "version": "1.0.0",
   "scripts": {
     "build": "turbo run build",
-    "dev": "turbo run dev"
+    "dev": "turbo run dev",
+    "dev:main": "turbo run dev:main",
+    "dev:tiptap-bsp-demo": "turbo run dev:tiptap-bsp-demo",
+    "dev:tiptap-ai-demo": "turbo run dev:tiptap-ai-demo",
+    "dist:win": "turbo run dist:win",
+    "dist:mac": "turbo run dist:mac",
+    "dist:linux": "turbo run dist:linux"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.30.1",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.23.0",
+      "version": "12.30.1",
       "onFail": "download"
     }
   },
   "type": "module",
   "devDependencies": {
-    "turbo": "^2.10.7",
-    "typescript": "~6.0.3"
+    "turbo": "catalog:",
+    "typescript": "catalog:"
   }
 }

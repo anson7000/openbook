@@ -1,0 +1,11 @@
+{
+  "extends": "@openbook/typescript-config/tsconfig.base.json",
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "skipLibCheck": true,
+    "types": ["node"],
+    "outDir": "dist",
+    "rootDir": "src"
+  }
+}
