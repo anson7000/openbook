@@ -1,10 +1,10 @@
 import { app, BrowserWindow, ipcMain, type WebContents } from "electron";
 import type { ChatEvent, StartRequest } from "@openbook/types";
 import { chat, chatParamsFromRequestBody } from "@tanstack/ai";
-import { geminiText } from "@tanstack/ai-gemini";
 import dotenv from "dotenv";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createChatAdapter } from "./ai/adapter.js";
 import { isDev } from "./utils.js";
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
@@ -53,12 +53,6 @@ ipcMain.on("openbook:ai:run", (event, value: unknown) => {
 
   void (async () => {
     try {
-      if (!process.env.GEMINI_API_KEY && !process.env.GOOGLE_API_KEY) {
-        throw new Error(
-          "GEMINI_API_KEY or GOOGLE_API_KEY is not set in the Electron main process.",
-        );
-      }
-
       const {
         messages,
         threadId,
@@ -67,7 +61,7 @@ ipcMain.on("openbook:ai:run", (event, value: unknown) => {
       } = await chatParamsFromRequestBody(input);
 
       const stream = chat({
-        adapter: geminiText("gemini-3.5-flash-lite"),
+        adapter: createChatAdapter(),
         messages,
         threadId,
         runId: parsedRunId ?? runId,
@@ -99,6 +93,28 @@ ipcMain.on("openbook:ai:abort", (event, value: unknown) => {
   activeRuns.get(`${event.sender.id}:${value}`)?.abort();
 });
 
+/* This part is added to prevent any potential startup race that results in a blank window. */
+const DEV_LOAD_RETRY_MS = 500;
+const DEV_LOAD_MAX_ATTEMPTS = 60;
+
+/** Electron can start before the Vite dev server is listening; retry until it is. */
+const loadDevUrl = async (win: BrowserWindow, url: string) => {
+  for (let attempt = 1; attempt <= DEV_LOAD_MAX_ATTEMPTS; attempt++) {
+    if (win.isDestroyed()) return;
+
+    try {
+      await win.loadURL(url);
+      return;
+    } catch {
+      if (win.isDestroyed() || attempt === DEV_LOAD_MAX_ATTEMPTS) {
+        console.error(`Failed to load ${url}`);
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, DEV_LOAD_RETRY_MS));
+    }
+  }
+};
+
 const createWindow = () => {
   const win = new BrowserWindow({
     width: 800,
@@ -112,7 +128,7 @@ const createWindow = () => {
 
   if (isDev()) {
     const port = process.env.ELECTRON_DEV_PORT || 5173;
-    win.loadURL(`http://localhost:${port}`);
+    void loadDevUrl(win, `http://localhost:${port}`);
   } else {
     win.loadFile(path.join(process.resourcesPath, "web", "index.html"));
   }

@@ -60,7 +60,7 @@
   },
   "dependencies": {
     "@tanstack/ai": "catalog:",
-    "@tanstack/ai-gemini": "catalog:",
+    "@tanstack/ai-openai": "catalog:",
     "dotenv": "catalog:"
   }
 }

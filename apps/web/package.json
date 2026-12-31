@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "catalog:",
+    "@tanstack/ai": "catalog:",
+    "@tanstack/ai-react": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-router-devtools": "catalog:",
     "@tiptap/core": "catalog:",
@@ -36,7 +38,9 @@
     "zustand": "catalog:"
   },
   "devDependencies": {
+    "@openbook/types": "workspace:*",
     "@openbook/typescript-config": "workspace:*",
+    "@tanstack/ai-openai": "catalog:",
     "@tanstack/router-plugin": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
